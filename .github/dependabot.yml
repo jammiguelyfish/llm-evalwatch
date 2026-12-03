@@ -1,4 +1,5 @@
-# Dependabot: weekly update PRs, grouped so they stay few. Security updates are separate and immediate.
+# Dependabot: weekly minor/patch update PRs, grouped so they stay few. Major upgrades are done by hand
+# with testing. Security updates are separate, immediate, and not limited by these rules.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -19,6 +20,9 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: docker
     directory: /
     schedule:
@@ -28,3 +32,6 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:   # base images: patch updates only; runtime upgrades (Node, Python, Go) are done by hand
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
